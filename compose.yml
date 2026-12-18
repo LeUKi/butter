@@ -1,0 +1,27 @@
+# 涂黄油：docker compose up -d --build
+# 服务只绑本机 127.0.0.1，前面接一个能转 WebSocket 的反向代理或隧道，把网页的域名转进来。
+#
+# 同目录要自己准备的文件（不进仓库）：
+#   production.env    SITE=https://hb.lafi.sh、PAGE=https://<你的域名>、JUDGE_ID=<判定器在红包站上的编号>
+#   .env              STATS_KEY=…（选填：看 https://<你的域名>/stats?key=… 的统计）、HOST_PORT=…（选填，默认 8795）
+# 签凭证的私钥第一次启动时生成在 secrets/，只留在服务器上。
+# 还没有 JUDGE_ID 时服务也能起来：先从 <网页>/judge/judge.js、tests.json 取判定器去发布，再把编号写进来重启。
+name: butter
+
+services:
+  butter:
+    build: .
+    image: butter:latest
+    restart: unless-stopped
+    stop_grace_period: 10s
+    env_file:
+      - path: production.env
+        required: false
+    environment:
+      STATS_KEY: ${STATS_KEY:-}
+      KEY_FILE: /secrets/production.jwk
+    volumes:
+      - ./data:/data
+      - ./secrets:/secrets
+    ports:
+      - "127.0.0.1:${HOST_PORT:-8795}:8795"

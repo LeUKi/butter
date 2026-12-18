@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#f4ecdf" />
+<title>涂黄油</title>
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<div id="app">
+  <canvas id="stage"></canvas>
+
+  <header id="hud" hidden>
+    <div class="chip hud-left">
+      <div id="pan-name">第 1 锅</div>
+      <div id="pan-shape">圆锅</div>
+      <div id="chances" aria-label="机会"></div>
+    </div>
+    <div id="amount" class="chip">
+      <div class="label">这一锅奖励</div>
+      <div class="amount-line"><span id="amount-num">0.00</span><span class="unit">LDC</span></div>
+    </div>
+    <div class="chip hud-right">
+      <div class="label">已得</div>
+      <div id="total">0.00</div>
+      <div class="label" id="left-line" hidden>游戏里还剩 <span id="left-num"></span></div>
+    </div>
+  </header>
+
+  <div id="timer" hidden>
+    <canvas id="dial" aria-label="倒计时"></canvas>
+    <div id="progress" class="chip"></div>
+  </div>
+  <div id="countdown" class="chip dark" hidden></div>
+
+  <section id="card" class="card" hidden>
+    <h2 id="card-title"></h2>
+    <div id="card-big" class="big"></div>
+    <p id="card-text"></p>
+    <p id="card-data" class="data"></p>
+    <ol id="card-list"></ol>
+    <div id="card-board" class="board" hidden></div>
+    <div class="actions">
+      <button id="card-main" class="primary"></button>
+      <button id="card-alt"></button>
+    </div>
+  </section>
+
+  <section id="menu" class="card" hidden>
+    <div class="menu-main">
+      <h1>涂黄油 <small id="title-tag" hidden>试玩</small></h1>
+      <p class="intro">拖动让锅倾斜（手机上歪手机也行，可以和拖动一起用），黄油滑过的地方就涂上了。涂满一锅记一笔钱。每锅都有倒计时，越往后越短，超时扣一次机会。</p>
+      <dl id="hb-rules" class="rules" hidden></dl>
+      <div id="hb-board" class="board" hidden></div>
+      <label class="field" id="f-name-wrap" hidden>名字<input id="f-name" maxlength="20" placeholder="只用来区分谁玩的" /></label>
+    </div>
+    <div class="menu-settings" id="menu-settings" hidden>
+      <h3 class="group">红包设置 <small>发红包的人填，试玩时可以改着看</small></h3>
+      <div class="row">
+        <label class="field">每锅奖励基线<input id="f-base" type="number" min="0.01" step="0.01" /></label>
+        <label class="field">机会次数<input id="f-chances" type="number" min="1" max="9" /></label>
+        <label class="field">每人最多<input id="f-cap" type="number" min="0.01" step="0.01" placeholder="不限" /></label>
+      </div>
+      <div class="field">动态奖励
+        <div class="seg" id="f-dynamic"><button data-v="on">开</button><button data-v="off">关</button></div>
+        <p class="hint" id="f-dynamic-hint"></p>
+      </div>
+      <div class="field">难度
+        <div class="seg" id="f-difficulty"><button data-v="easy">简单</button><button data-v="hard">困难</button></div>
+      </div>
+      <div class="field">锅的顺序
+        <div class="seg" id="f-order"><button data-v="random">随机</button><button data-v="ladder">由易到难</button></div>
+        <p class="hint" id="f-order-hint"></p>
+      </div>
+    </div>
+    <div class="menu-end">
+      <p id="menu-say" class="say" hidden></p>
+      <p id="menu-note" class="note"></p>
+      <div class="actions">
+        <button id="start" class="primary" hidden>开始</button>
+        <a class="link" id="stats-link" href="/stats" target="_blank" hidden>看统计</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="corner">
+    <button id="gyro-btn" class="small" hidden></button>
+    <button id="tune-btn" class="small" hidden>调参</button>
+  </div>
+  <div id="toast" class="chip dark" hidden></div>
+  <aside id="tune" hidden>
+    <h3>调参 <small>下一次开始时生效，黄油的样子马上生效</small></h3>
+    <div class="field">黄油的样子
+      <div class="seg" id="t-butter"><button data-v="cube">方块</button><button data-v="ball">圆的</button></div>
+    </div>
+    <label class="field">只出这一种锅（测试用）<select id="t-only"><option value="">不限</option></select></label>
+    <div id="tune-fields"></div>
+    <label class="check"><input type="checkbox" id="t-bot" /> 用脚本玩（测试用）</label>
+    <label class="check"><input type="checkbox" id="t-data" /> 每锅结束显示数据</label>
+    <button id="t-reset" class="small">恢复默认</button>
+  </aside>
+</div>
+<script type="module" src="./app.ts"></script>
+</body>
+</html>

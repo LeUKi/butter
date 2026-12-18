@@ -1,0 +1,24 @@
+{
+  "$schema": "./simulate.schema.json",
+  "hongbao": {
+    "title": "涂黄油",
+    "total": 2000
+  },
+  "submissions": [
+    {
+      "who": "小李",
+      "input": "v1.1792810800000.10001.135.b1.G6knPKTeBHekb-D2_ANdH7jqpk6YuJRoG3yjTDzpfuY_F4EsuIcA4us7lj_1f0XqAsa1FGxB5ERbd5ByIpkCHg"
+    },
+    {
+      "who": "小明",
+      "input": "我涂满了"
+    }
+  ],
+  "params": {
+    "base": 50,
+    "chances": 2,
+    "dynamic": true,
+    "difficulty": "easy",
+    "order": "random"
+  }
+}

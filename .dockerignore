@@ -1,0 +1,15 @@
+.git
+node_modules
+data
+deploy
+server/test
+*.log
+*.tar
+compose.yml
+secrets
+judge/node_modules
+judge/shots
+judge/page
+.env
+*.env
+data-staging

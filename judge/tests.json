@@ -1,0 +1,124 @@
+{
+  "$schema": "./tests.schema.json",
+  "tests": [
+    {
+      "name": "凭证对得上：领取 1.35",
+      "input": "v1.1792810800000.10000.135.b1.4c2Vcmq5a5p76uE-Z7FBtzcq8IeWDFWpAPfyyv0ZWuUXzYbtEGOTlAHQxKnRjMIju3PBd3OBELCt19_AnT-_fQ",
+      "expect": {
+        "add": 135,
+        "settle": true,
+        "settled": 135,
+        "message": "领取 1.35 LDC"
+      }
+    },
+    {
+      "name": "正好每人最多",
+      "params": {
+        "cap": 135
+      },
+      "input": "v1.1792810800000.10000.135.b1.4c2Vcmq5a5p76uE-Z7FBtzcq8IeWDFWpAPfyyv0ZWuUXzYbtEGOTlAHQxKnRjMIju3PBd3OBELCt19_AnT-_fQ",
+      "expect": {
+        "add": 135,
+        "settle": true
+      }
+    },
+    {
+      "name": "超过每人最多：不记",
+      "params": {
+        "cap": 100
+      },
+      "input": "v1.1792810800000.10000.135.b1.4c2Vcmq5a5p76uE-Z7FBtzcq8IeWDFWpAPfyyv0ZWuUXzYbtEGOTlAHQxKnRjMIju3PBd3OBELCt19_AnT-_fQ",
+      "expect": {
+        "add": 0,
+        "settled": null,
+        "message": "凭证上的金额超过了每人最多，没有记上"
+      }
+    },
+    {
+      "name": "奖池只剩一点：领剩下的",
+      "hongbao": {
+        "total": 200
+      },
+      "claims": [
+        {
+          "user": {
+            "id": 20001,
+            "username": "小明"
+          },
+          "amount": 150,
+          "input": "v1.占位",
+          "at": "2026-10-24T11:30:00+08:00"
+        }
+      ],
+      "input": "v1.1792810800000.10000.135.b1.4c2Vcmq5a5p76uE-Z7FBtzcq8IeWDFWpAPfyyv0ZWuUXzYbtEGOTlAHQxKnRjMIju3PBd3OBELCt19_AnT-_fQ",
+      "expect": {
+        "add": 50,
+        "settle": true,
+        "message": "领取 0.50 LDC（奖池只剩这么多）"
+      }
+    },
+    {
+      "name": "别人的凭证",
+      "input": "v1.1792810800000.10001.135.b1.aZ_9BZN7mmFPvUQGnUCFFwSS7w-nrAWhwOEu9MeEcALuAWwb1IfzkspEP8Zn1kbOT2vHmIkKUsNk_tYn0nJzDg",
+      "expect": {
+        "add": 0,
+        "settled": null,
+        "message": "这张凭证不是你的"
+      }
+    },
+    {
+      "name": "别的红包的凭证",
+      "input": "v1.1792807200000.10000.135.b1.r8TKqACMdl6_D3_qKHCneWlZbJpaHPkclREBnWdozjTqoSEfcWcqycoXoGDmkRqX7sI84hZbQ30acqlvBU_Ocg",
+      "expect": {
+        "add": 0,
+        "settled": null,
+        "message": "这张凭证不是这个红包的"
+      }
+    },
+    {
+      "name": "改过金额：签名对不上",
+      "input": "v1.1792810800000.10000.935.b1.4c2Vcmq5a5p76uE-Z7FBtzcq8IeWDFWpAPfyyv0ZWuUXzYbtEGOTlAHQxKnRjMIju3PBd3OBELCt19_AnT-_fQ",
+      "expect": {
+        "add": 0,
+        "settled": null,
+        "message": "凭证核对不上，请回到网页重新领取"
+      }
+    },
+    {
+      "name": "不认识的钥匙",
+      "input": "v1.1792810800000.10000.135.zz9.4c2Vcmq5a5p76uE-Z7FBtzcq8IeWDFWpAPfyyv0ZWuUXzYbtEGOTlAHQxKnRjMIju3PBd3OBELCt19_AnT-_fQ",
+      "expect": {
+        "add": 0,
+        "settled": null,
+        "message": "这张凭证的钥匙已经停用，请回到网页重新领取"
+      }
+    },
+    {
+      "name": "三方积分红包：按最小单位领",
+      "hongbao": {
+        "total": 5000,
+        "points": {
+          "name": "星星",
+          "unit": "星星",
+          "step": "1"
+        }
+      },
+      "input": "v1.1792810800000.10000.135.b1.4c2Vcmq5a5p76uE-Z7FBtzcq8IeWDFWpAPfyyv0ZWuUXzYbtEGOTlAHQxKnRjMIju3PBd3OBELCt19_AnT-_fQ",
+      "expect": {
+        "add": 135,
+        "settle": true,
+        "settled": 135,
+        "message": "领取 135 星星"
+      }
+    },
+    {
+      "name": "不是凭证（手打）",
+      "input": "我涂满了",
+      "expect": {
+        "add": 0,
+        "settled": null,
+        "message": "请在涂黄油的网页里玩，玩完网页会替你领取"
+      }
+    }
+  ]
+}

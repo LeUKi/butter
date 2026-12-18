@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>涂黄油 · 统计</title>
+<style>
+  body { margin: 0; padding: 16px; background: #f4ecdf; color: #2b2620; font: 14px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 20px 0 6px; }
+  p { color: #7a6f62; margin: 4px 0; }
+  table { border-collapse: collapse; background: #fffaf2; font-variant-numeric: tabular-nums; }
+  th, td { border: 1px solid #e2d6c3; padding: 4px 8px; text-align: right; white-space: nowrap; }
+  th { background: #efe5d6; font-weight: 600; }
+  td.l, th.l { text-align: left; }
+  .flag { color: #c8412f; font-weight: 600; }
+  .wrap { overflow-x: auto; }
+  select { font: inherit; }
+</style>
+</head>
+<body>
+<h1>涂黄油 · 统计</h1>
+<p>试玩记下的每一锅。“比参考”是用时除以自己的脚本在这只锅上的用时（不碰锅时）。“碰后朝抵消”：碰后 0.07 秒内倾斜朝抵消方向变的次数，人应该接近一半；“偶然的机会”是人碰上这么多次或更多的概率。</p>
+<p>筛选：<select id="who"><option value="">所有人</option></select></p>
+<h2>按操作方式</h2>
+<div class="wrap"><table id="by-input"></table></div>
+<h2>按人</h2>
+<div class="wrap"><table id="by-player"></table></div>
+<h2>每一锅（最近 1000 锅）</h2>
+<div class="wrap"><table id="rows"></table></div>
+<script type="module" src="./stats.ts"></script>
+</body>
+</html>
